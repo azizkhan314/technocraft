@@ -89,8 +89,8 @@ publishing {
 	}
 }
 
-fabricApi {
-	configureDataGeneration() {
-		client = true
-	}
-}
+//fabricApi {
+//	configureDataGeneration() {
+//		client = true
+//	}
+//}
