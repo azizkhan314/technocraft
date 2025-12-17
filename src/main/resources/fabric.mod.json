@@ -29,6 +29,9 @@
 			"environment": "client"
 		}
 	],
+	"fabric-datagen": [
+		"azizkhan314.technocraft.datagen.DataGenerator"
+	],
 	"depends": {
 		"fabricloader": ">=0.16.14",
 		"minecraft": "~1.21.8",

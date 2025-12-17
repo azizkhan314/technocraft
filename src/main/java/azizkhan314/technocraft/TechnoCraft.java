@@ -1,8 +1,10 @@
 package azizkhan314.technocraft;
 
+import azizkhan314.technocraft.blocks.ModBlocks;
 import azizkhan314.technocraft.items.ModItems;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.registry.FuelRegistryEvents;
 import net.minecraft.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,5 +26,12 @@ public class TechnoCraft implements ModInitializer {
 		// Proceed with mild caution.
 		LOGGER.info("Hello World!");
 		ModItems.initialize();
+		ModBlocks.initialize();
+		// Add the suspicious substance to the registry of fuels, with a burn time of 30 seconds.
+// Remember, Minecraft deals with logical based-time using ticks.
+// 20 ticks = 1 second.
+		FuelRegistryEvents.BUILD.register((builder, context) -> {
+			builder.add(ModItems.SUSPICIOUS_SUBSTANCE, 30 * 20);
+		});
 	}
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "azizkhan314.technocraft:block/uranium_ore"
+  }
+}

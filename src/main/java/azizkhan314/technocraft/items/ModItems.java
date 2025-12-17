@@ -15,12 +15,28 @@ import static net.minecraft.item.Items.register;
 
 public class ModItems {
     public static final Item SUSPICIOUS_SUBSTANCE = register("suspicious_substance", Item::new, new Item.Settings());
+    public static final Item URANIUM_INGOT = register("uranium_ingot", Item::new, new Item.Settings());
+    public static final Item VIBRANIUM_CRYSTAL = register("vibranium_crystal", Item::new, new Item.Settings());
+    public static final Item UNSTABLE_URANIUM = register("unstable_uranium", Item::new, new Item.Settings());
+
 
     public static void initialize() {
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our suspicious item to the ingredients group.
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS)
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
                 .register((itemGroup) -> itemGroup.add(ModItems.SUSPICIOUS_SUBSTANCE));
+
+        // Get the event for modifying entries in the ingredients group.
+        // And register an event handler that adds our suspicious item to the ingredients group.
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS)
+                .register((itemGroup) -> itemGroup.add(ModItems.URANIUM_INGOT));
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS)
+                .register((itemGroup) -> itemGroup.add(ModItems.UNSTABLE_URANIUM));
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register((itemGroup) -> itemGroup.add(ModItems.VIBRANIUM_CRYSTAL));
+
     }
 
     public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
